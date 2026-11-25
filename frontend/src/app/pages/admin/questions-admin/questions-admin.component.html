@@ -1,0 +1,60 @@
+<div class="admin-container">
+  <div class="header">
+    <a routerLink="/admin" class="back-link">← Retour</a>
+    <h1>Questions des utilisateurs</h1>
+  </div>
+
+  <div *ngIf="loading" class="loading">Chargement...</div>
+
+  <div class="table-container" *ngIf="!loading">
+    <table class="admin-table" *ngIf="questions.length > 0">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Question</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let q of questions">
+          <td>{{ q.dateAppel | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td class="truncate">{{ q.contenu }}</td>
+          <td>
+            <!-- ✅ Bouton Répondre -->
+            <button class="btn-sm btn-validate" (click)="ouvrirModalReponse(q)">
+              Répondre
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="questions.length === 0" class="empty">
+      Aucune question en attente.
+    </div>
+  </div>
+</div>
+
+<!-- ✅ MODAL DE RÉPONSE -->
+<div class="modal-overlay" *ngIf="questionSelectionnee">
+  <div class="modal-content">
+    <h2>Répondre à la question</h2>
+    
+    <div class="read-section">
+      <h3>Question posée :</h3>
+      <p class="question-text">{{ questionSelectionnee.contenu }}</p>
+    </div>
+
+    <form [formGroup]="reponseForm" (ngSubmit)="envoyerReponse()">
+      <div class="form-group">
+        <label>Votre réponse *</label>
+        <textarea formControlName="reponse" rows="5" placeholder="Écrivez votre réponse ici..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" (click)="fermerModal()">Annuler</button>
+        <button type="submit" class="btn-primary">Envoyer la réponse</button>
+      </div>
+    </form>
+  </div>
+</div>

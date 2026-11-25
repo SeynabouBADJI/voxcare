@@ -1,0 +1,40 @@
+.container { max-width: 800px; margin: 40px auto; padding: 0 20px; font-family: Arial, sans-serif; }
+h1 { color: #1b5e51; }
+.subtitle { color: #666; margin-bottom: 30px; }
+
+.question-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  overflow: hidden;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background: #f9f9f9;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 0.9em;
+
+    .status {
+      font-weight: bold;
+      color: #f59e0b; // Orange par défaut
+      &.repondu { color: #10b981; } // Vert si répondu
+    }
+  }
+
+  .content {
+    padding: 20px;
+    .question { margin-bottom: 15px; color: #333; }
+    
+    .reponse-box {
+      background: #f0fdf4; // Vert très clair
+      border-left: 4px solid #10b981;
+      padding: 15px;
+      border-radius: 4px;
+      p { margin: 0 0 5px 0; color: #065f46; }
+    }
+  }
+}
+.empty { text-align: center; color: #666; padding: 50px; }

@@ -1,0 +1,71 @@
+<div class="home-container">
+
+  <!-- 1. Bandeau Hero (Vert) -->
+  <section class="hero-section">
+    <h1>Une information de santé, dans votre langue.</h1>
+    <p>VOXCARE rend l'information d'intérêt public accessible, d'abord par la voix, en langues nationales, avec un accent sur la santé mentale.</p>
+    
+    <div class="hero-buttons">
+      <button class="btn-orange" routerLink="/articles">Voir les articles</button>
+      <a href="tel:+221773249892" class="btn-white">
+        <span class="phone-icon">📞</span> Appeler le numéro vert
+     </a>
+    </div>
+  </section>
+
+  <!-- 2. Comment ça marche (4 étapes) -->
+  <section class="how-it-works">
+    <h2>Comment ça marche</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <p>Un professionnel transmet un message</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <p>Des agents l'adaptent en langues locales</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <p>Diffusion par audio, site et appels</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">4</div>
+        <p>Suivi par les relais communautaires</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. À la une (Les articles) -->
+  <section class="articles-section">
+    <h2>À la une</h2>
+    
+    <div class="articles-grid">
+      <!-- On boucle sur les articles venant du backend -->
+      <div class="article-card" *ngFor="let article of articles">
+        
+        <!-- Badges de catégories -->
+        <div class="card-badges">
+          <span class="badge domain">{{ article.domaine?.nom || 'Santé' }}</span>
+          <!-- On simule une sous-catégorie pour le design -->
+          <span class="badge subdomain" *ngIf="article.titre.includes('anxiété')">Anxiété</span>
+          <span class="badge subdomain" *ngIf="article.titre.includes('paludisme')">Paludisme</span>
+        </div>
+
+        <h3>{{ article.titre }}</h3>
+        <p class="resume">{{ article.resume }}</p>
+        
+        <div class="card-footer">
+           <a [routerLink]="['/articles', article.id]" class="read-more">Lire et écouter →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Si la base est vide -->
+    <div *ngIf="articles.length === 0" class="empty-state">
+      <p>Aucun article publié pour le moment.</p>
+      <p><em>(Créez-en un depuis Swagger pour le voir apparaître ici)</em></p>
+    </div>
+  </section>
+
+</div>

@@ -1,0 +1,35 @@
+<header class="main-header">
+  <!-- Le logo renvoie vers la plateforme si connecté, sinon vers la landing page -->
+  <div class="logo" [routerLink]="isLoggedIn ? '/plateforme' : '/'">
+    VOXCARE
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 1. SI CONNECTÉ (Visiteur, Pro ou Admin)    -->
+  <!-- ========================================== -->
+  <nav *ngIf="isLoggedIn">
+    <a routerLink="/plateforme" routerLinkActive="active">Accueil</a>
+    <a routerLink="/articles" routerLinkActive="active">Articles</a>
+    <a routerLink="/a-propos" routerLinkActive="active">À propos</a>
+    <a routerLink="/poser-question" routerLinkActive="active">Poser une question</a>
+    <a routerLink="/contact" routerLinkActive="active">Contact</a>
+    <a routerLink="/mes-questions" routerLinkActive="active">Mes questions</a>
+
+    <!-- Bouton spécifique ADMIN -->
+    <a *ngIf="role === 'ADMIN'" routerLink="/admin" class="admin-link">Tableau de bord</a>
+    
+    <!-- Bouton spécifique PROFESSIONNEL -->
+    <a *ngIf="role === 'PROFESSIONNEL'" routerLink="/professionnel" class="btn-pro">Mon espace Pro</a>
+    
+    <!-- Bouton Déconnexion -->
+    <a href="javascript:void(0)" (click)="logout()" class="logout-link">Déconnexion</a>
+  </nav>
+
+  <!-- ========================================== -->
+  <!-- 2. SI NON CONNECTÉ (Sur la Landing Page)   -->
+  <!-- ========================================== -->
+  <nav *ngIf="!isLoggedIn">
+    <a routerLink="/login" class="btn-outline">Se connecter</a>
+    <a routerLink="/register" class="btn-pro">Je suis un professionnel</a>
+  </nav>
+</header>

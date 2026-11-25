@@ -1,0 +1,6 @@
+$primary-color: #1b5e51;
+.container { max-width: 600px; margin: 40px auto; padding: 0 20px; font-family: 'Segoe UI', Arial, sans-serif; h1 { color: $primary-color; } p { color: #666; margin-bottom: 30px; } }
+.form-card { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; label { font-weight: 600; } textarea, select { padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 1em; &:focus { outline: none; border-color: $primary-color; } } }
+.btn-submit { background-color: #ff9800; color: white; border: none; padding: 15px; border-radius: 6px; font-size: 1.1em; font-weight: bold; cursor: pointer; width: 100%; &:hover { background-color: #e68a00; } }
+.alert.success { background: #e8f5e9; color: #2e7d32; padding: 15px; border-radius: 6px; margin-bottom: 20px; }

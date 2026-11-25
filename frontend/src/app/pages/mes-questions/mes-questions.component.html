@@ -1,0 +1,31 @@
+<div class="container">
+  <h1>Mes Questions</h1>
+  <p class="subtitle">Retrouvez ici l'historique de vos questions et les réponses de nos équipes.</p>
+
+  <div *ngIf="loading">Chargement...</div>
+
+  <div class="questions-list" *ngIf="!loading">
+    <div class="question-card" *ngFor="let q of questions">
+      <div class="header">
+        <span class="date">{{ q.dateAppel | date:'dd/MM/yyyy HH:mm' }}</span>
+        <span class="status" [class.repondu]="q.estTraitee">
+          {{ q.estTraitee ? 'Répondu' : 'En attente' }}
+        </span>
+      </div>
+      
+      <div class="content">
+        <p class="question"><strong>Votre question :</strong> {{ q.contenu }}</p>
+        
+        <!-- Affichage de la réponse si elle existe -->
+        <div class="reponse-box" *ngIf="q.estTraitee && q.reponse">
+          <p><strong>Réponse de VOXCARE :</strong></p>
+          <p>{{ q.reponse }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="questions.length === 0" class="empty">
+      Vous n'avez pas encore posé de questions.
+    </div>
+  </div>
+</div>

@@ -1,0 +1,76 @@
+<div class="admin-container">
+  <div class="header">
+    <a routerLink="/admin" class="back-link">← Retour au tableau de bord</a>
+    <h1>Gestion des Soumissions</h1>
+  </div>
+
+  <div *ngIf="loading" class="loading">Chargement des soumissions...</div>
+
+  <div class="table-container" *ngIf="!loading">
+    <table class="admin-table" *ngIf="soumissions.length > 0">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Statut</th>
+          <th>Résumé</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let soum of soumissions">
+          <td>{{ soum.dateSoumission | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td>
+            <span class="badge" [ngClass]="{
+              'bg-blue': soum.statut === 'RECUE',
+              'bg-orange': soum.statut === 'EN_VALIDATION',
+              'bg-green': soum.statut === 'EN_TRADUCTION' || soum.statut === 'DIFFUSEE'
+            }">
+              {{ soum.statut }}
+            </span>
+          </td>
+          <td class="truncate">{{ soum.resume }}</td>
+          
+          <!-- ✅ Correction ici : Une seule balise <td> pour les actions -->
+          <td class="actions-cell">
+            <button class="btn-sm btn-view" (click)="ouvrirLecture(soum)">
+              Lire
+            </button>
+            
+            <button class="btn-sm btn-validate" *ngIf="soum.statut === 'RECUE'" (click)="valider(soum.id)">
+              Valider
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="soumissions.length === 0" class="empty">
+      Aucune soumission pour le moment.
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Le Modal est placé en dehors du tableau pour ne pas casser le DOM -->
+<div class="modal-overlay" *ngIf="soumissionSelectionnee">
+  <div class="modal-content">
+    <h2>Détail de la soumission</h2>
+    
+    <div class="read-section">
+      <h3>Résumé</h3>
+      <p>{{ soumissionSelectionnee.resume }}</p>
+    </div>
+    
+    <div class="read-section">
+      <h3>Information détaillée</h3>
+      <p>{{ soumissionSelectionnee.informationDetaillee }}</p>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-secondary" (click)="fermerLecture()">Fermer</button>
+      <!-- On n'affiche le bouton Valider que si le statut est RECUE -->
+      <button class="btn-primary" *ngIf="soumissionSelectionnee.statut === 'RECUE'" (click)="valider(soumissionSelectionnee.id)">
+        Valider cette soumission
+      </button>
+    </div>
+  </div>
+</div>

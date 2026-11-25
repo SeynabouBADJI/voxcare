@@ -1,0 +1,145 @@
+<div class="container">
+  <div class="header-section">
+    <h1>Je suis un professionnel</h1>
+    <p>Transmettez l'information à diffuser. Nos agents l'adapteront aux langues locales de la zone visée.</p>
+  </div>
+
+  <!-- Message de succès -->
+  <div *ngIf="successMessage" class="alert success">
+    {{ successMessage }}
+  </div>
+  <div *ngIf="errorMessage" class="alert error">
+    {{ errorMessage }}
+  </div>
+
+  <div class="form-card" *ngIf="!successMessage">
+    <!-- Indicateur d'étapes -->
+    <div class="stepper">
+      <div class="step" [class.active]="currentStep >= 1">1. Votre identité</div>
+      <div class="step" [class.active]="currentStep >= 2">2. Le sujet</div>
+      <div class="step" [class.active]="currentStep >= 3">3. L'information</div>
+    </div>
+
+    <form [formGroup]="soumissionForm" (ngSubmit)="onSubmit()">
+      
+      <!-- ÉTAPE 1 : IDENTITÉ -->
+      <div *ngIf="currentStep === 1" class="step-content">
+        <h2>1. Votre identité</h2>
+        
+        <div class="form-group">
+          <label>Type de structure *</label>
+          <select formControlName="typeStructure">
+            <option value="">Choisir...</option>
+            <option value="PROFESSIONNEL_SANTE">Professionnel de santé</option>
+            <option value="ASSOCIATION">Association</option>
+            <option value="INSTITUTION">Institution</option>
+            <option value="ONG">ONG</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label>Prénom *</label>
+            <input type="text" formControlName="prenom" placeholder="Ex: Amadou">
+          </div>
+          <div class="form-group">
+            <label>Nom *</label>
+            <input type="text" formControlName="nom" placeholder="Ex: Diop">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label>E-mail *</label>
+            <input type="email" formControlName="email" placeholder="votre@email.com">
+          </div>
+          <div class="form-group">
+            <label>Téléphone *</label>
+            <input type="text" formControlName="telephone" placeholder="+221 77 000 00 00">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label>Nom de la structure *</label>
+            <input type="text" formControlName="nomStructure" placeholder="Ex: Hôpital Principal">
+          </div>
+          <div class="form-group">
+            <label>NINEA</label>
+            <input type="text" formControlName="ninea" placeholder="Ex: 123456789">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>Consortium (si applicable)</label>
+          <input type="text" formControlName="consortium">
+        </div>
+      </div>
+
+      <!-- ÉTAPE 2 : SUJET -->
+      <div *ngIf="currentStep === 2" class="step-content">
+        <h2>2. Le sujet</h2>
+
+        <div class="row">
+          <div class="form-group">
+            <label>Domaine *</label>
+            <select formControlName="domaineId">
+              <option value="">Choisir un domaine...</option>
+              <option *ngFor="let d of domaines" [value]="d.id">{{ d.nom }}</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Zone géographique ciblée *</label>
+            <select formControlName="zoneId">
+              <option value="">Choisir une zone...</option>
+              <option *ngFor="let z of zones" [value]="z.id">{{ z.nom }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- ✅ Les langues sont maintenant en dehors du .row et bien structurées -->
+        <div class="form-group">
+          <label>Langues souhaitées *</label>
+          <div class="checkbox-group">
+            <label *ngFor="let l of langues">
+              <input type="checkbox" (change)="toggleLangue(l.id, $event)"> 
+              {{ l.nom }}
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ÉTAPE 3 : INFORMATION -->
+      <div *ngIf="currentStep === 3" class="step-content">
+        <h2>3. L'information</h2>
+
+        <div class="form-group">
+          <label>Résumé (court) *</label>
+          <textarea formControlName="resume" rows="3" placeholder="Un résumé d'une ou deux phrases..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Information détaillée *</label>
+          <textarea formControlName="informationDetaillee" rows="8" placeholder="Le contenu complet de votre message de santé..."></textarea>
+        </div>
+      </div>
+
+      <!-- BOUTONS DE NAVIGATION -->
+      <div class="actions">
+        <button type="button" class="btn-secondary" *ngIf="currentStep > 1" (click)="prevStep()">
+          ← Précédent
+        </button>
+        
+        <button type="button" class="btn-primary" *ngIf="currentStep < 3" (click)="nextStep()">
+          Suivant →
+        </button>
+
+        <button type="submit" class="btn-submit" *ngIf="currentStep === 3" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Envoi en cours...' : 'Envoyer pour validation' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

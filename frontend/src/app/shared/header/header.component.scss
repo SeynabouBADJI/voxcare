@@ -1,0 +1,135 @@
+$primary-color: #1b5e51;
+$text-color: #333;
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background-color: white;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+
+  .logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: $primary-color;
+    cursor: pointer;
+    letter-spacing: 1px;
+  }
+
+  nav {
+    display: flex;
+    gap: 20px;
+
+    a {
+      text-decoration: none;
+      color: $text-color;
+      font-weight: 500;
+      padding-bottom: 5px;
+      transition: color 0.2s;
+
+      &:hover {
+        color: $primary-color;
+      }
+
+      &.active {
+        color: $primary-color;
+        border-bottom: 2px solid $primary-color;
+      }
+    }
+  }
+}
+// ... (gardez le style existant pour .logo et nav a)
+
+nav a.btn-pro {
+  background-color: #ff9800; // Orange comme sur les captures
+  color: white;
+  padding: 8px 15px;
+  border-radius: 4px;
+  font-weight: bold;
+  
+  &:hover, &.active {
+    background-color: #e68a00;
+    color: white;
+    border-bottom: none;
+  }
+}
+
+.admin-link {
+  font-size: 0.8em;
+  color: #999;
+  margin-left: 20px;
+  text-decoration: underline;
+}
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background-color: white;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+
+  .logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1b5e51;
+    cursor: pointer;
+    letter-spacing: 1px;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      padding: 5px 0;
+      transition: color 0.2s;
+
+      &:hover {
+        color: #1b5e51;
+      }
+
+      &.active {
+        color: #1b5e51;
+        border-bottom: 2px solid #1b5e51;
+      }
+    }
+
+    .btn-outline {
+      border: 2px solid #1b5e51;
+      color: #1b5e51;
+      padding: 8px 15px;
+      border-radius: 6px;
+      font-weight: bold;
+      &:hover { background: #e8f5e9; }
+    }
+
+    .btn-pro {
+      background: #f59e0b;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 6px;
+      font-weight: bold;
+      &:hover { background: #d97706; }
+    }
+
+    .admin-link {
+      font-size: 0.9em;
+      color: #666;
+      text-decoration: underline;
+    }
+
+    .logout-link {
+      color: #dc2626; // Rouge pour la déconnexion
+      font-weight: bold;
+      margin-left: 10px;
+      &:hover { color: #b91c1c; }
+    }
+  }
+}

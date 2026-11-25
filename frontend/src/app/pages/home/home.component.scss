@@ -1,0 +1,205 @@
+$primary-green: #1b5e51;
+$orange: #f59e0b;
+$text-dark: #1f2937;
+$text-gray: #6b7280;
+$bg-gray: #f3f4f6;
+
+.home-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: $text-dark;
+}
+
+/* --- 1. HERO SECTION --- */
+.hero-section {
+  background-color: $primary-green;
+  color: white;
+  padding: 50px 40px;
+  border-radius: 12px;
+  margin-bottom: 50px;
+
+  h1 {
+    font-size: 2.2em;
+    font-weight: bold;
+    margin-bottom: 15px;
+    line-height: 1.2;
+  }
+
+  p {
+    font-size: 1.1em;
+    max-width: 700px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    opacity: 0.9;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 15px;
+
+    button {
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s;
+    }
+
+    .btn-orange {
+      background-color: $orange;
+      color: white;
+      &:hover { background-color: #d97706; }
+    }
+
+    .btn-white {
+  background-color: white;
+  color: $primary-green;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none; /* ✅ Enlève le soulignement */
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1em;
+  transition: 0.2s;
+
+  &:hover { 
+    background-color: #f3f4f6; 
+  }
+}
+  }
+}
+
+/* --- 2. COMMENT ÇA MARCHE --- */
+.how-it-works {
+  margin-bottom: 50px;
+
+  h2 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: $text-dark;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+
+    .step-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+
+      .step-number {
+        font-size: 1.8em;
+        font-weight: bold;
+        color: $primary-green;
+        margin-bottom: 15px;
+      }
+
+      p {
+        color: $text-gray;
+        font-size: 0.95em;
+        line-height: 1.4;
+      }
+    }
+  }
+}
+
+/* --- 3. À LA UNE --- */
+.articles-section {
+  h2 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: $text-dark;
+  }
+
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .article-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 15px;
+
+      .badge {
+        font-size: 0.75em;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-weight: 600;
+
+        &.domain {
+          background-color: #e0f2fe;
+          color: #0369a1;
+        }
+        &.subdomain {
+          background-color: #f3f4f6;
+          color: $text-gray;
+        }
+      }
+    }
+
+    h3 {
+      font-size: 1.1em;
+      margin-bottom: 10px;
+      color: $text-dark;
+      line-height: 1.3;
+    }
+
+    .resume {
+      color: $text-gray;
+      font-size: 0.9em;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      flex-grow: 1; /* Pousse le bouton vers le bas */
+    }
+
+    .card-footer {
+      .read-more {
+        color: $primary-green;
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 0.95em;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 50px;
+  background: white;
+  border-radius: 8px;
+  border: 1px dashed #ccc;
+  color: $text-gray;
+}

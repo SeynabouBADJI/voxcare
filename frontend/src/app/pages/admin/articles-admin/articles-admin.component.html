@@ -1,0 +1,41 @@
+<div class="admin-container">
+  <div class="header">
+    <a routerLink="/admin" class="back-link">← Retour</a>
+    <h1>Gestion des Articles</h1>
+    <p>Voici les articles créés suite à la validation des soumissions. Vous pouvez les publier.</p>
+  </div>
+
+  <div *ngIf="loading" class="loading">Chargement...</div>
+
+  <div class="table-container" *ngIf="!loading">
+    <table class="admin-table" *ngIf="articles.length > 0">
+      <thead>
+        <tr>
+          <th>Date de création</th>
+          <th>Titre (provisoire)</th>
+          <th>Résumé</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let art of articles">
+          <td>{{ art.dateCreation | date:'dd/MM/yyyy' }}</td>
+          <td>{{ art.titre }}</td>
+          <td class="truncate">{{ art.resume }}</td>
+          <td class="actions">
+            <button class="btn-sm btn-validate" (click)="publier(art.id)">
+              Publier sur le site
+            </button>
+            <button class="btn-sm btn-une" (click)="toggleALaUne(art.id)">
+              {{ art.estALaUne ? '⭐ Retirer de la une' : '☆ Mettre à la une' }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="articles.length === 0" class="empty">
+      Aucun article en attente de publication.
+    </div>
+  </div>
+</div>

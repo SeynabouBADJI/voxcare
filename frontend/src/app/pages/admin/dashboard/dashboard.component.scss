@@ -1,0 +1,45 @@
+.admin-container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+
+  h1 { color: #1f2937; margin-bottom: 5px; }
+  .subtitle { color: #6b7280; margin-bottom: 40px; }
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+
+  .dash-card {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+
+    h3 { margin-top: 0; color: #1b5e51; font-size: 1.3em; }
+    p { color: #4b5563; line-height: 1.5; margin-bottom: 25px; }
+
+    .btn {
+      display: inline-block;
+      background: #1b5e51;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+
+      &:hover { background: #14453b; }
+      &.btn-disabled {
+        background: #d1d5db;
+        cursor: not-allowed;
+        &:hover { background: #d1d5db; }
+      }
+    }
+  }
+}

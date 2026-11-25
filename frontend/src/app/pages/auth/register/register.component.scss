@@ -1,0 +1,98 @@
+$primary-color: #1b5e51;
+
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  background-color: #f9f9f9;
+  padding: 20px;
+}
+
+.auth-card {
+  background: white;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  width: 100%;
+  max-width: 400px;
+
+  h1 { color: #333; margin-bottom: 5px; text-align: center; }
+  .subtitle { color: #666; text-align: center; margin-bottom: 30px; font-size: 0.9em; }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+
+    label { font-weight: 600; font-size: 0.9em; color: #444; }
+    input {
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1em;
+      &:focus { outline: none; border-color: $primary-color; }
+    }
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 12px;
+    background: $primary-color;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 1em;
+    cursor: pointer;
+    margin-top: 10px;
+    &:hover { background: darken($primary-color, 10%); }
+  }
+
+  .auth-footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.9em;
+    color: #666;
+    a { color: $primary-color; font-weight: bold; text-decoration: none; }
+  }
+}
+
+.alert.error {
+  background: #ffebee;
+  color: #c62828;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-size: 0.9em;
+  text-align: center;
+}
+/* ... (copiez le CSS du login) ... */
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.role-select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #1b5e51; /* Met en valeur le choix du rôle */
+  border-radius: 6px;
+  font-size: 1em;
+  background-color: #f0f7f6;
+  font-weight: bold;
+  color: #1b5e51;
+  cursor: pointer;
+}
+
+.alert.success {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  text-align: center;
+}

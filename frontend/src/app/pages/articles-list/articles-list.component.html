@@ -1,0 +1,14 @@
+<div class="container">
+  <h1>Tous les articles</h1>
+  
+  <div *ngIf="loading">Chargement...</div>
+
+  <div class="articles-grid" *ngIf="!loading">
+    <div class="article-card" *ngFor="let article of articles">
+      <span class="badge" *ngIf="article.domaine">{{ article.domaine.nom }}</span>
+      <h3>{{ article.titre }}</h3>
+      <p>{{ article.resume }}</p>
+      <button [routerLink]="['/articles', article.id]">Lire et écouter →</button>
+    </div>
+  </div>
+</div>
