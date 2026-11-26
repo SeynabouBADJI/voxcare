@@ -1,37 +1,221 @@
 .container {
   max-width: 800px;
-  margin: 0 auto;
-  padding: 40px 20px;
+  margin: 20px auto 40px;
+  padding: 40px;
   background: white;
-  border-radius: 8px;
-  margin-top: 20px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
 }
+
 .back-link {
   color: #1b5e51;
   text-decoration: none;
   font-weight: bold;
   display: inline-block;
   margin-bottom: 20px;
+  transition: color 0.2s;
+  
+  &:hover { color: #0d3b32; }
 }
-.badge {
-  background: #e8f5e9;
-  color: #1b5e51;
-  padding: 5px 12px;
-  border-radius: 15px;
-  font-size: 0.9em;
-  font-weight: bold;
+
+.header {
+  .badge {
+    background: #e8f5e9;
+    color: #1b5e51;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.9em;
+    font-weight: bold;
+  }
+  h1 { color: #1f2937; margin: 15px 0 10px; font-size: 2.2em; line-height: 1.2; }
+  .date { color: #6b7280; font-size: 0.9em; }
 }
-h1 { color: #333; margin-top: 15px; font-size: 2.2em; }
-.date { color: #888; font-size: 0.9em; }
+
+.content {
+  h3 { color: #1b5e51; margin-top: 30px; }
+  p { line-height: 1.8; color: #374151; font-size: 1.1em; white-space: pre-wrap; }
+}
+
+// --- LECTEUR AUDIO ---
 .audio-player {
-  background: #f0f7f6;
-  padding: 20px;
+  background: #f0f7ff;
+  border: 1px solid #cce5ff;
   border-radius: 8px;
-  margin: 30px 0;
-  border: 1px solid #c8e6c9;
+  padding: 20px;
+  margin: 20px 0;
+  text-align: center;
+
+  &.error {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #b91c1c;
+  }
+
+  h3 {
+    margin-top: 0;
+    color: #004085;
+    font-size: 1.1rem;
+  }
+
+  .btn-audio {
+    background-color: #0056b3;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    &:hover {
+      background-color: #004494;
+      transform: translateY(-2px);
+    }
+
+    &.playing {
+      background-color: #dc3545;
+      &:hover { background-color: #c82333; }
+    }
+  }
+
+  .audio-info {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-top: 10px;
+    margin-bottom: 0;
+  }
 }
-.audio-player h3 { margin-top: 0; color: #1b5e51; }
-.content h3 { color: #1b5e51; margin-top: 30px; }
-.content p { line-height: 1.8; color: #444; font-size: 1.1em; }
-.loading { text-align: center; padding: 50px; }
+
+// --- SECTION AVIS ---
+// --- SECTION AVIS COMPACTE ---
+.separator {
+  border: 0;
+  height: 1px;
+  background: #e5e7eb;
+  margin: 40px 0;
+}
+
+.avis-card-wrapper {
+  display: flex;
+  justify-content: center; // Centre la carte
+}
+
+.avis-section {
+  background: #f9fafb; // Fond légèrement gris
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 25px;
+  width: 100%;
+  max-width: 600px; // Limite la largeur de la carte
+
+  h3 { color: #1b5e51; font-size: 1.3rem; margin: 0 0 5px 0; text-align: center; }
+  .subtitle { color: #6b7280; font-size: 0.85rem; margin-bottom: 20px; text-align: center; }
+
+  .alert {
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    text-align: center;
+    &.success { background: #d1fae5; color: #065f46; }
+    &.error { background: #fee2e2; color: #b91c1c; }
+  }
+
+  // Grille pour mettre les sliders en 2 colonnes
+  .notes-grid-compact {
+    display: grid;
+    grid-template-columns: 1fr 1fr; // 2 colonnes
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  .critere {
+    display: flex;
+    flex-direction: column;
+    
+    label {
+      font-weight: 600;
+      color: #4b5563;
+      margin-bottom: 5px;
+      font-size: 0.8rem; // Texte plus petit
+      strong { color: #1b5e51; float: right; } // Le chiffre à droite
+    }
+    
+    input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+      accent-color: #1b5e51;
+      height: 6px; // Curseur plus fin
+    }
+  }
+
+  .form-group {
+    margin-bottom: 15px;
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: none; // Empêche le redimensionnement manuel
+      &:focus { outline: none; border-color: #1b5e51; }
+    }
+  }
+
+  .btn-primary {
+    background: #1b5e51;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+    
+    &:hover { background: #14473d; }
+  }
+
+  // Liste des avis (dans la même carte)
+  .liste-avis {
+    margin-top: 30px;
+    border-top: 1px dashed #d1d5db;
+    padding-top: 20px;
+
+    h4 { color: #1f2937; font-size: 1rem; margin-bottom: 15px; text-align: center; }
+
+    .avis-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+
+      .avis-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 5px;
+
+        .note-globale {
+          color: #92400e;
+          font-weight: bold;
+        }
+        small { color: #9ca3af; font-size: 0.75rem; }
+      }
+
+      .avis-commentaire {
+        font-style: italic;
+        color: #4b5563;
+        margin: 0;
+      }
+    }
+  }
+}

@@ -1,26 +1,20 @@
 package com.projet.voxcare.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Data
-@NoArgsConstructor
-@AllArgsConstructor
 public class Avis {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "article_id")
-    private Article article;
-
-    // Les 6 notes (1 à 10)
+    // Les notes (1 à 10)
     private int noteAccessibilite;
     private int noteUtilite;
     private int noteImpactPositif;
@@ -31,12 +25,24 @@ public class Avis {
     @Column(columnDefinition = "TEXT")
     private String commentaire;
 
-    // Anti-spam : IP hachée
-    @Column(length = 255)
-    private String ipHash;
+    // Anti-spam & Modération
+    @Column(name = "ip_hash")
+    private String ipHash; // On ne stocke JAMAIS l'IP en clair
 
-    private LocalDateTime dateAvis;
+    @Column(name = "token_navigateur")
+    private String tokenNavigateur; // Optionnel : un ID généré par le front
 
-    // Modération
-    private boolean estModere = false;
+    @Enumerated(EnumType.STRING)
+    private StatutAvis statut = StatutAvis.EN_ATTENTE; // EN_ATTENTE, APPROUVE, REJETE
+
+    @Column(name = "est_modere")
+    private boolean estModere = false; 
+
+
+    private LocalDateTime dateCreation = LocalDateTime.now();
+
+    @ManyToOne
+    @JoinColumn(name = "article_id")
+    @JsonIgnore // 👈 Empêche de renvoyer l'article à l'intérieur de l'avis
+    private Article article;
 }

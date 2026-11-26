@@ -51,6 +51,7 @@ public class Article {
     @OneToMany(mappedBy = "article", cascade = CascadeType.ALL)
     private List<Avis> avis;
 
+    @Column(name = "est_a_la_une", columnDefinition = "boolean default false")
     private boolean estALaUne = false;
 
 }

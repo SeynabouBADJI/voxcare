@@ -1,0 +1,119 @@
+.admin-container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+
+  .header {
+    margin-bottom: 30px;
+    .back-link { color: #1b5e51; text-decoration: none; font-weight: bold; margin-bottom: 10px; display: inline-block;}
+    h1 { margin: 0; color: #1f2937; }
+    p { color: #666; margin-top: 5px; }
+  }
+}
+
+.cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.avis-card {
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  padding: 20px;
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    
+    .date { color: #6b7280; font-size: 0.9rem; }
+    .moyenne { 
+      background: #e0f2fe; 
+      color: #0369a1; 
+      padding: 4px 10px; 
+      border-radius: 12px; 
+      font-size: 0.9rem;
+    }
+  }
+
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    
+    .note-item {
+      background: #f9fafb;
+      padding: 8px;
+      border-radius: 4px;
+      color: #374151;
+      strong { color: #111827; }
+    }
+  }
+
+  .commentaire-box {
+    background: #f9fafb;
+    border-left: 4px solid #1b5e51;
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+
+    h4 { margin: 0 0 5px 0; color: #1b5e51; font-size: 0.95rem; }
+    .commentaire-text { margin: 0; font-style: italic; color: #374151; line-height: 1.5; }
+    
+    &.empty p { margin: 0; color: #9ca3af; }
+  }
+
+  .card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+
+    button {
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-approve {
+      background: #10b981;
+      color: white;
+      &:hover { background: #059669; }
+    }
+
+    .btn-delete {
+      background: #ef4444;
+      color: white;
+      &:hover { background: #dc2626; }
+    }
+  }
+}
+
+.loading, .empty-state {
+  text-align: center;
+  padding: 50px;
+  color: #6b7280;
+  background: white;
+  border-radius: 8px;
+  border: 1px dashed #d1d5db;
+}
+
+.alert.error {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}

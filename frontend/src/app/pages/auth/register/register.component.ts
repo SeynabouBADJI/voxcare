@@ -9,12 +9,13 @@ import { AuthService } from '../../../core/services/auth.service';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './register.component.html',
-  styleUrl: './register.component.scss'
+  styleUrls: ['./register.component.scss']
 })
 export class RegisterComponent {
   registerForm: FormGroup;
   errorMessage = '';
   successMessage = '';
+  isLoading = false;
 
   constructor(
     private fb: FormBuilder,
@@ -22,40 +23,47 @@ export class RegisterComponent {
     private router: Router
   ) {
     this.registerForm = this.fb.group({
+      role: ['VISITEUR', Validators.required], // Valeur par défaut
       prenom: ['', Validators.required],
       nom: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
-      role: ['PROFESSIONNEL', Validators.required] // Par défaut
+      password: ['', [Validators.required, Validators.minLength(6)]]
     });
   }
 
   onSubmit() {
-    if (this.registerForm.invalid) return;
+    if (this.registerForm.invalid) {
+      // Marquer tous les champs comme touchés pour afficher les erreurs
+      this.registerForm.markAllAsTouched();
+      return;
+    }
 
-    // On prépare les données pour Spring Boot
-    const userData = {
-      ...this.registerForm.value,
-      structure: null 
-    };
+    this.isLoading = true;
+    this.errorMessage = '';
+    this.successMessage = '';
 
-    this.authService.register(userData).subscribe({
-      next: () => {
+    this.authService.register(this.registerForm.value).subscribe({
+      next: (res) => {
+        this.isLoading = false;
         this.successMessage = 'Compte créé avec succès ! Redirection...';
         
-        // Redirection après 2 secondes selon le rôle
+        // Optionnel : Si ton backend renvoie un token direct à l'inscription
+        // this.authService.autoLogin(res); 
+        
         setTimeout(() => {
-          const roleChoisi = this.registerForm.value.role;
-          if (roleChoisi === 'PROFESSIONNEL' || roleChoisi === 'RELAIS') {
-            this.router.navigate(['/professionnel']);
-          } else {
-            this.router.navigate(['/plateforme']);
-          }
+          this.router.navigate(['/login']); // Ou '/professionnel' si connecté direct
         }, 2000);
       },
       error: (err) => {
-        this.errorMessage = err.error?.message || 'Erreur lors de l\'inscription.';
+        this.isLoading = false;
         console.error(err);
+        
+        // Gestion des erreurs courantes
+        if (err.status === 400 && err.error?.message?.includes('Email')) {
+          this.errorMessage = 'Cet email est déjà utilisé.';
+        } else {
+          this.errorMessage = err.error?.message || 'Une erreur est survenue lors de l\'inscription.';
+        }
       }
     });
   }

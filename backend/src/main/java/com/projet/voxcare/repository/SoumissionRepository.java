@@ -9,4 +9,5 @@ public interface SoumissionRepository extends JpaRepository<Soumission, Long> {
     List<Soumission> findByStatut(StatutSoumission statut);
     List<Soumission> findByProfessionnelId(Long professionnelId);
     List<Soumission> findByProfessionnelStructureId(Long structureId);
+    
 }

@@ -3,11 +3,10 @@ package com.projet.voxcare.controller;
 import com.projet.voxcare.model.Article;
 import com.projet.voxcare.service.ArticleService;
 import lombok.RequiredArgsConstructor;
-
-import java.util.List;
-
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/admin/articles")
@@ -24,7 +23,6 @@ public class AdminArticleController {
 
     @GetMapping("/brouillons")
     public ResponseEntity<List<Article>> getArticlesBrouillon() {
-        // On récupère les articles non publiés
         return ResponseEntity.ok(articleService.getArticlesNonPublies());
     }
 

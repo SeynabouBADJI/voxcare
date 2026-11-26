@@ -1,11 +1,11 @@
 package com.projet.voxcare.service;
 
-import com.projet.voxcare.exception.BadRequestException;
 import com.projet.voxcare.model.Avis;
-import com.projet.voxcare.repository.ArticleRepository;
+import com.projet.voxcare.model.Article;
+import com.projet.voxcare.model.StatutAvis;
 import com.projet.voxcare.repository.AvisRepository;
+import com.projet.voxcare.repository.ArticleRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -17,33 +17,64 @@ public class AvisService {
 
     private final AvisRepository avisRepository;
     private final ArticleRepository articleRepository;
-    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+
+    // --- Côté Public (Visiteur) ---
 
     public Avis soumettreAvis(Avis avis, Long articleId, String ipAddress) {
-        // Anti-spam : hachage de l'IP
-        String ipHash = passwordEncoder.encode(ipAddress);
+    String ipHachee = IpUtils.hasherIP(ipAddress);
+    avis.setIpHash(ipHachee);
 
-        if (avisRepository.existsByArticleIdAndIpHash(articleId, ipHash)) {
-            throw new BadRequestException("Vous avez déjà donné votre avis sur cet article.");
-        }
+    boolean dejaVote = avisRepository.existsByIpHashAndArticleIdAndDateCreationAfter(
+        ipHachee, articleId, LocalDateTime.now().minusDays(1)
+    );
 
-        avis.setArticle(articleRepository.findById(articleId)
-                .orElseThrow(() -> new BadRequestException("Article introuvable.")));
-        avis.setIpHash(ipHash);
-        avis.setDateAvis(LocalDateTime.now());
-        avis.setEstModere(false);
+    if (dejaVote) {
+    throw new DejaVoteException("Vous avez déjà donné votre avis sur cet article récemment.");
+}
 
-        return avisRepository.save(avis);
+    Article article = articleRepository.findById(articleId)
+            .orElseThrow(() -> new RuntimeException("Article introuvable"));
+    avis.setArticle(article);
+    
+    // 👇 Par défaut, l'avis n'est pas modéré
+    avis.setEstModere(false);
+
+    return avisRepository.save(avis);
+}
+
+    public List<Avis> getAvisEnAttente() {
+        return avisRepository.findByEstModereFalse();
     }
 
-    public List<Avis> getAvisByArticle(Long articleId) {
-        return avisRepository.findByArticleId(articleId);
-    }
-
-    public Avis modererAvis(Long avisId) {
-        Avis avis = avisRepository.findById(avisId)
-                .orElseThrow(() -> new BadRequestException("Avis introuvable."));
+    public void approuverAvis(Long id) {
+        Avis avis = avisRepository.findById(id).orElseThrow();
         avis.setEstModere(true);
-        return avisRepository.save(avis);
+        avisRepository.save(avis);
     }
+
+    public List<Avis> getAvisApprouves(Long articleId) {
+        return avisRepository.findByArticleIdAndEstModereTrue(articleId);
+    }
+    public void changerStatut(Long id, StatutAvis statut) {
+        Avis avis = avisRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Avis introuvable"));
+        avis.setStatut(statut);
+        avisRepository.save(avis);
+    }
+
+    // ✅ Nouvelle méthode ajoutée
+    public void supprimerAvis(Long id) {
+        if (!avisRepository.existsById(id)) {
+            throw new RuntimeException("Avis introuvable");
+        }
+        avisRepository.deleteById(id);
+    }
+    // Crée une exception personnalisée dans ton dossier exceptions
+public class DejaVoteException extends RuntimeException {
+    public DejaVoteException(String message) {
+        super(message);
+    }
+}
+
+   
 }

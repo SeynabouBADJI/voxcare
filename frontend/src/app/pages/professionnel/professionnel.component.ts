@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { DataService, Domaine, Langue, Zone } from '../../core/services/data.service';
 
 @Component({
@@ -40,6 +40,7 @@ export class ProfessionnelComponent implements OnInit {
       domaineId: ['', Validators.required],
       zoneId: ['', Validators.required],
       languesSouhaitees: [[], Validators.required],
+      titre: ['', Validators.required], 
       resume: ['', Validators.required],
       informationDetaillee: ['', Validators.required]
     });
@@ -65,14 +66,16 @@ export class ProfessionnelComponent implements OnInit {
   }
 
   toggleLangue(id: number, event: any) {
-    const langues = this.soumissionForm.get('languesSouhaitees')?.value || [];
+    const languesActuelles = this.soumissionForm.get('languesSouhaitees')?.value || [];
+    let nouvellesLangues = [...languesActuelles];
+
     if (event.target.checked) {
-      if (!langues.includes(id)) langues.push(id);
+      if (!nouvellesLangues.includes(id)) nouvellesLangues.push(id);
     } else {
-      const index = langues.indexOf(id);
-      if (index > -1) langues.splice(index, 1);
+      nouvellesLangues = nouvellesLangues.filter((l: number) => l !== id);
     }
-    this.soumissionForm.patchValue({ languesSouhaitees: langues });
+    
+    this.soumissionForm.patchValue({ languesSouhaitees: nouvellesLangues });
   }
 
   onSubmit() {
@@ -81,16 +84,25 @@ export class ProfessionnelComponent implements OnInit {
       return;
     }
 
+    // 1. Récupération du token et de l'ID de l'utilisateur
+    const token = localStorage.getItem('token');
+    const professionnelId = localStorage.getItem('userId');
+
+    // Sécurité : Si l'utilisateur n'est pas connecté, on bloque l'envoi
+    if (!token || !professionnelId) {
+      this.errorMessage = "Vous devez être connecté pour envoyer une soumission.";
+      return;
+    }
+
     this.isSubmitting = true;
     const formData = this.soumissionForm.value;
     
-    // ⚠️ METTEZ L'ID DE VOTRE UTILISATEUR ICI
-    const professionnelId = 1; 
-    
+    // 2. Construction de l'URL avec le vrai ID
     const url = `http://localhost:8080/api/pro/soumissions?professionnelId=${professionnelId}`;
 
-    // Construction du payload exact attendu par Spring Boot
+    // 3. Construction du payload
     const payload = {
+      titre: formData.titre, 
       resume: formData.resume,
       informationDetaillee: formData.informationDetaillee,
       domaine: { id: Number(formData.domaineId) },
@@ -98,9 +110,15 @@ export class ProfessionnelComponent implements OnInit {
       languesSouhaitees: formData.languesSouhaitees.map((id: number) => ({ id: id }))
     };
 
-    console.log('Envoi au backend:', payload);
+    // 4. Ajout du token dans les Headers de la requête
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
 
-    this.http.post(url, payload).subscribe({
+    console.log('Envoi au backend avec Token:', payload);
+
+    // 5. Appel HTTP avec les headers
+    this.http.post(url, payload, { headers }).subscribe({
       next: (res) => {
         this.isSubmitting = false;
         this.successMessage = 'Votre soumission a bien été reçue ! Nos équipes vont la traiter.';
@@ -109,8 +127,8 @@ export class ProfessionnelComponent implements OnInit {
       },
       error: (err) => {
         this.isSubmitting = false;
-        console.error(err);
-        this.errorMessage = 'Erreur: ' + (err.error?.message || 'Une erreur est survenue.');
+        console.error('Erreur:', err);
+        this.errorMessage = 'Erreur: ' + (err.error?.message || 'Une erreur est survenue lors de l\'envoi.');
       }
     });
   }

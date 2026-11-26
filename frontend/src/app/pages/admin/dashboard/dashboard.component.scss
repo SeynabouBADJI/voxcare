@@ -43,3 +43,66 @@
     }
   }
 }
+// --- VARIABLES ---
+$primary-color: #1b5e51;
+$primary-hover: #14473d;
+$text-color: #374151;
+$text-light: #6b7280;
+$bg-card: #ffffff;
+$border-color: #e5e7eb;
+
+.admin-card {
+  background: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: 12px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  // Effet de survol de la carte
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  }
+
+  // Titre
+  h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.25rem;
+    color: $primary-color;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px; // Espace entre l'icône et le texte
+  }
+
+  // Description
+  p {
+    margin: 0 0 20px 0;
+    color: $text-light;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    flex-grow: 1; // Pousse le bouton vers le bas si les cartes ont des tailles différentes
+  }
+
+  // Bouton d'action
+  .btn {
+    display: inline-block;
+    text-align: center;
+    background-color: $primary-color;
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease;
+    align-self: flex-start; // Le bouton prend juste la largeur de son texte
+
+    &:hover {
+      background-color: $primary-hover;
+    }
+  }
+}

@@ -18,6 +18,8 @@ public class ArticleService {
     private final ArticleRepository articleRepository;
     private final DomaineRepository domaineRepository;
 
+    // --- Côté Admin ---
+
     public Article creerArticle(Article article) {
         if (article.getDomaine() != null && article.getDomaine().getId() != null) {
             Domaine domaine = domaineRepository.findById(article.getDomaine().getId())
@@ -37,36 +39,36 @@ public class ArticleService {
         return articleRepository.save(article);
     }
 
-    // --- Côté Public ---
-
-    public List<Article> getArticlesPublies() {
-        return articleRepository.findByEstPublieTrue();
+    public Article toggleALaUne(Long id) {
+        Article article = articleRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Article introuvable"));
+        
+        article.setEstALaUne(!article.isEstALaUne());
+        return articleRepository.save(article);
     }
 
     public List<Article> getArticlesNonPublies() {
         return articleRepository.findByEstPublieFalse();
     }
 
-    public List<Article> getArticlesByDomaine(Long domaineId) {
-        return articleRepository.findByEstPublieTrueAndDomaineId(domaineId);
-    }
+    // --- Côté Public ---
 
-    public List<Article> rechercherArticles(String keyword) {
-        return articleRepository.findByEstPublieTrueAndTitreContainingIgnoreCase(keyword);
+    public List<Article> getArticlesPublies() {
+        return articleRepository.findByEstPublieTrue();
     }
 
     public List<Article> getArticlesALaUne() {
         return articleRepository.findByEstPublieTrueAndEstALaUneTrue();
     }
 
+    // ✅ MÉTHODE AJOUTÉE : Filtrer par domaine
+    public List<Article> getArticlesByDomaine(Long domaineId) {
+        return articleRepository.findByEstPublieTrueAndDomaineId(domaineId);
+    }
 
-    public Article toggleALaUne(Long id) {
-    Article article = articleRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("Article introuvable"));
-    
-        // On inverse le statut (vrai devient faux, et inversement)
-        article.setEstALaUne(!article.isEstALaUne());
-        return articleRepository.save(article);
+    // ✅ MÉTHODE AJOUTÉE : Recherche par mot-clé dans le titre
+    public List<Article> rechercherArticles(String keyword) {
+        return articleRepository.findByEstPublieTrueAndTitreContainingIgnoreCase(keyword);
     }
 
     public Article getArticleById(Long id) {

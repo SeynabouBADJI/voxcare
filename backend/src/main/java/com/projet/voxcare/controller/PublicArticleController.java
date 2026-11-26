@@ -1,17 +1,19 @@
 package com.projet.voxcare.controller;
 
-
 import com.projet.voxcare.dto.AvisRequestDTO;
 import com.projet.voxcare.model.Avis;
 import com.projet.voxcare.model.Article;
 import com.projet.voxcare.service.ArticleService;
 import com.projet.voxcare.service.AvisService;
+import com.projet.voxcare.service.AvisService.DejaVoteException;
+
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/public/articles")
@@ -22,7 +24,6 @@ public class PublicArticleController {
     private final ArticleService articleService;
     private final AvisService avisService;
 
-    // Liste des articles (avec filtres)
     @GetMapping
     public ResponseEntity<List<Article>> getArticles(
             @RequestParam(required = false) Long domaineId,
@@ -37,7 +38,6 @@ public class PublicArticleController {
         return ResponseEntity.ok(articleService.getArticlesPublies());
     }
 
-    // Détail d'un article
     @GetMapping("/{id}")
     public ResponseEntity<Article> getArticleById(@PathVariable Long id) {
         return ResponseEntity.ok(articleService.getArticleById(id));
@@ -48,14 +48,12 @@ public class PublicArticleController {
         return ResponseEntity.ok(articleService.getArticlesALaUne());
     }
 
-    // Soumettre un avis anonyme
     @PostMapping("/{id}/avis")
     public ResponseEntity<Avis> soumettreAvis(
             @PathVariable Long id,
             @RequestBody AvisRequestDTO avisRequest,
             HttpServletRequest request) {
         
-        // Récupération de l'IP pour l'anti-spam
         String ipAddress = request.getRemoteAddr();
         
         Avis avis = new Avis();
@@ -69,4 +67,14 @@ public class PublicArticleController {
 
         return ResponseEntity.ok(avisService.soumettreAvis(avis, id, ipAddress));
     }
+
+    @GetMapping("/{id}/avis")
+    public ResponseEntity<List<Avis>> getAvisApprouves(@PathVariable Long id) {
+        return ResponseEntity.ok(avisService.getAvisApprouves(id));
+    }
+
+    @ExceptionHandler(DejaVoteException.class)
+public ResponseEntity<?> handleDejaVote(DejaVoteException ex) {
+    return ResponseEntity.badRequest().body(Map.of("message", ex.getMessage()));
+}
 }

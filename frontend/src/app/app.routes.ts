@@ -23,6 +23,7 @@ import { PoserQuestionComponent } from './pages/poser-question/poser-question.co
 import { QuestionsAdminComponent } from './pages/admin/questions-admin/questions-admin.component';
 import { MesQuestionsComponent } from './pages/mes-questions/mes-questions.component';
 import { ArticlesAdminComponent } from './pages/admin/articles-admin/articles-admin.component';
+import { AvisAdminComponent } from './pages/admin/avis-admin/avis-admin.component';
 
 export const routes: Routes = [
   
@@ -57,6 +58,7 @@ export const routes: Routes = [
   { path: 'admin/soumissions', component: SoumissionsAdminComponent, canActivate: [AuthGuard] },
   { path: 'admin/questions', component: QuestionsAdminComponent, canActivate: [AuthGuard] },
   { path: 'admin/articles', component: ArticlesAdminComponent, canActivate: [AuthGuard] },
+  { path: 'admin/avis', component: AvisAdminComponent, canActivate: [AuthGuard]},
 
   // ==========================================
   // --- REDIRECTION PAR DÉFAUT ---

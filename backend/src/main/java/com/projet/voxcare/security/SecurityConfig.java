@@ -3,6 +3,7 @@ package com.projet.voxcare.security;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -17,10 +18,9 @@ import java.util.Arrays;
 
 @Configuration
 @EnableWebSecurity
-@RequiredArgsConstructor // ✅ Génère le constructeur pour les "final"
+@RequiredArgsConstructor 
 public class SecurityConfig {
 
-    // ✅ Les variables qui manquaient
     private final JwtAuthenticationFilter jwtAuthFilter;
     private final AuthenticationProvider authenticationProvider;
 
@@ -30,15 +30,19 @@ public class SecurityConfig {
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
-                // Routes publiques
+                // 1. TOUJOURS EN PREMIER : Autoriser les requêtes OPTIONS (Pré-vol CORS)
+                // Sans ça, Angular ne peut pas envoyer de PUT/POST avec des headers !
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                
+                // 2. Routes publiques (Accessibles sans token)
                 .requestMatchers("/api/auth/**", "/api/public/**", "/v3/api-docs/**", "/swagger-ui/**").permitAll()
                 
-                // Routes Protégées
-                .requestMatchers("/api/admin/**").hasAuthority("ADMIN")
-                .requestMatchers("/api/agent/**").hasAnyAuthority("ADMIN", "AGENT")
-                .requestMatchers("/api/pro/**").hasAnyAuthority("PROFESSIONNEL", "ADMIN")
+                // 3. Routes Protégées (On accepte le rôle avec ou sans le préfixe ROLE_ pour être tranquille)
+                .requestMatchers("/api/admin/**").hasAnyAuthority("ADMIN", "ROLE_ADMIN")
+                .requestMatchers("/api/agent/**").hasAnyAuthority("ADMIN", "ROLE_ADMIN", "AGENT", "ROLE_AGENT")
+                .requestMatchers("/api/pro/**").hasAnyAuthority("PROFESSIONNEL", "ROLE_PROFESSIONNEL", "ADMIN", "ROLE_ADMIN")
                 
-                // Toutes les autres requêtes nécessitent d'être connecté
+                // 4. Toutes les autres requêtes nécessitent d'être connecté
                 .anyRequest().authenticated()
             )
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

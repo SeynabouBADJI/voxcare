@@ -44,7 +44,12 @@ public class Soumission {
     )
     private List<Langue> languesSouhaitees;
 
-    // Contenu soumis par le professionnel
+    
+    
+    @Column(nullable = false)
+    private String titre;
+
+    
     @Column(columnDefinition = "TEXT")
     private String resume;
 

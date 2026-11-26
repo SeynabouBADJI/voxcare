@@ -1,4 +1,6 @@
-<app-header></app-header>
+<!-- Le header ne s'affiche que si afficherHeader est true -->
+<app-header *ngIf="afficherHeader"></app-header>
+
 <main style="min-height: 80vh; background-color: #f9f9f9;">
   <router-outlet></router-outlet>
 </main>

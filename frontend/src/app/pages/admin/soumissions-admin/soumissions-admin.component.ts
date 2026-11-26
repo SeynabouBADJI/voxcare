@@ -1,49 +1,31 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { SoumissionService, Soumission } from '../../../core/services/soumission.service';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-soumissions-admin',
   standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './soumissions-admin.component.html',
-  styleUrl: './soumissions-admin.component.scss'
+  styleUrls: ['./soumissions-admin.component.scss']
 })
 export class SoumissionsAdminComponent implements OnInit {
-  soumissions: Soumission[] = [];
+  soumissions: any[] = [];
   loading = true;
+  soumissionSelectionnee: any = null;
 
-  constructor(private soumissionService: SoumissionService) {}
+  private apiUrl = 'http://localhost:8080/api/admin/soumissions';
+
+  constructor(private http: HttpClient) {}
 
   ngOnInit(): void {
     this.chargerSoumissions();
   }
 
-  // Ajoutez cette propriété
-soumissionSelectionnee: Soumission | null = null;
-
-// Ajoutez ces méthodes
-ouvrirLecture(soum: Soumission) {
-  this.soumissionSelectionnee = soum;
-}
-
-fermerLecture() {
-  this.soumissionSelectionnee = null;
-}
-
-valider(id: number) {
-  if(confirm('Voulez-vous vraiment valider cette soumission ? Elle passera en phase de traduction.')) {
-    this.soumissionService.changerStatut(id, 'EN_TRADUCTION').subscribe(() => {
-      this.fermerLecture();
-      this.chargerSoumissions();
-    });
-  }
-}
-
   chargerSoumissions() {
     this.loading = true;
-    this.soumissionService.getAllSoumissions().subscribe({
+    this.http.get<any[]>(this.apiUrl).subscribe({
       next: (data) => {
         this.soumissions = data;
         this.loading = false;
@@ -54,13 +36,42 @@ valider(id: number) {
       }
     });
   }
-  
 
-  // valider(id: number, event: Event) {
-  //   if(confirm('Voulez-vous vraiment valider cette soumission ?')) {
-  //     this.soumissionService.changerStatut(id, 'EN_TRADUCTION').subscribe(() => {
-  //       this.chargerSoumissions(); // Recharge la liste
-  //     });
-  //   }
-  // }
+  ouvrirLecture(soum: any) {
+    this.soumissionSelectionnee = soum;
+  }
+
+  fermerLecture() {
+    this.soumissionSelectionnee = null;
+  }
+
+  valider(id: number) {
+    this.http.put(`${this.apiUrl}/${id}/valider`, {}).subscribe({
+      next: () => {
+        this.fermerLecture();
+        this.chargerSoumissions();
+      },
+      error: (err) => console.error(err)
+    });
+  }
+
+  publier(id: number) {
+  if(confirm('Voulez-vous vraiment publier cet article sur le site public ?')) {
+    // 👇 Ajout de { responseType: 'text' }
+    this.http.put(`${this.apiUrl}/${id}/publier`, {}, { responseType: 'text' }).subscribe({
+      next: () => {
+        this.fermerLecture();
+        this.chargerSoumissions();
+      },
+      error: (err) => console.error(err)
+    });
+  }
+}
+
+  toggleALaUne(id: number) {
+    this.http.put(`${this.apiUrl}/${id}/a-la-une`, {}).subscribe({
+      next: () => this.chargerSoumissions(),
+      error: (err) => console.error(err)
+    });
+  }
 }

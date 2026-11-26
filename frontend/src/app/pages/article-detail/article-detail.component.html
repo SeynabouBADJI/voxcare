@@ -1,22 +1,28 @@
 <div class="container" *ngIf="!loading && article">
-  <a routerLink="/" class="back-link">← Retour</a>
+  <a routerLink="/articles" class="back-link">← Retour aux articles</a>
   
+  <!-- EN-TÊTE -->
   <div class="header">
     <span class="badge" *ngIf="article.domaine">{{ article.domaine.nom }}</span>
     <h1>{{ article.titre }}</h1>
     <p class="date">Publié le {{ article.datePublication | date:'dd MMMM yyyy' }}</p>
   </div>
 
-  <div class="audio-player">
+  <!-- BLOC AUDIO -->
+  <div class="audio-player" *ngIf="isSupported">
     <h3>🎧 Écouter cet article</h3>
-    <!-- Pour l'instant on simule l'audio, on le connectera plus tard -->
-    <audio controls style="width: 100%;">
-      <source src="assets/sample-audio.mp3" type="audio/mpeg">
-      Votre navigateur ne supporte pas l'audio.
-    </audio>
-    <p style="font-size: 12px; color: #666; margin-top: 5px;">(Audio de démonstration - les traductions seront ajoutées prochainement)</p>
+    <button class="btn-audio" [class.playing]="isPlaying" (click)="lireArticle()">
+      <span *ngIf="!isPlaying">▶️ Écouter l'article</span>
+      <span *ngIf="isPlaying">⏹️ Arrêter la lecture</span>
+    </button>
+    <p class="audio-info">Synthèse vocale (Lecture audio générée par votre navigateur)</p>
   </div>
 
+  <div class="audio-player error" *ngIf="!isSupported">
+    <p>⚠️ Votre navigateur ne supporte pas la lecture audio automatique.</p>
+  </div>
+
+  <!-- CONTENU DE L'ARTICLE -->
   <div class="content">
     <h3>Résumé</h3>
     <p><strong>{{ article.resume }}</strong></p>
@@ -24,6 +30,82 @@
     <h3>Information détaillée</h3>
     <p>{{ article.contenu }}</p>
   </div>
-</div>
+
+  <hr class="separator">
+
+  <!-- SECTION AVIS COMPACTE -->
+    <!-- SECTION AVIS COMPACTE -->
+  <div class="avis-card-wrapper">
+    <div class="avis-section">
+      <h3>Donnez votre avis</h3>
+      <p class="subtitle">Votre avis est anonyme et nous aide à améliorer nos contenus.</p>
+
+      <!-- 👇 Message de succès (si l'avis vient d'être envoyé OU s'il a déjà voté) -->
+      <div *ngIf="avisEnvoye || dejaVote" class="alert success">
+        Merci ! Votre avis a bien été pris en compte. Il sera publié après validation par notre équipe.
+      </div>
+
+      <!-- 👇 Message d'erreur (si le backend renvoie une autre erreur) -->
+      <div *ngIf="errorMessage" class="alert error">{{ errorMessage }}</div>
+
+      <!-- 👇 Le formulaire ne s'affiche QUE si l'utilisateur n'a pas encore voté -->
+      <form [formGroup]="avisForm" (ngSubmit)="envoyerAvis()" *ngIf="!avisEnvoye && !dejaVote">
+        
+        <!-- Grille pour les notes (2 colonnes pour gagner de la place) -->
+        <div class="notes-grid-compact">
+          <div class="critere">
+            <label>Accessibilité : <strong>{{ avisForm.value.noteAccessibilite }}</strong></label>
+            <input type="range" min="1" max="10" formControlName="noteAccessibilite">
+          </div>
+          <div class="critere">
+            <label>Utilité : <strong>{{ avisForm.value.noteUtilite }}</strong></label>
+            <input type="range" min="1" max="10" formControlName="noteUtilite">
+          </div>
+          <div class="critere">
+            <label>Impact positif : <strong>{{ avisForm.value.noteImpactPositif }}</strong></label>
+            <input type="range" min="1" max="10" formControlName="noteImpactPositif">
+          </div>
+          <div class="critere">
+            <label>Impact négatif : <strong>{{ avisForm.value.noteImpactNegatif }}</strong></label>
+            <input type="range" min="1" max="10" formControlName="noteImpactNegatif">
+          </div>
+          <div class="critere">
+            <label>Impression : <strong>{{ avisForm.value.noteImpressionGenerale }}</strong></label>
+            <input type="range" min="1" max="10" formControlName="noteImpressionGenerale">
+          </div>
+          <div class="critere">
+            <label>Recommandation : <strong>{{ avisForm.value.noteRecommandation }}</strong></label>
+            <input type="range" min="1" max="10" formControlName="noteRecommandation">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <textarea formControlName="commentaire" rows="2" placeholder="Un commentaire ? (facultatif)"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Envoyer l'avis</button>
+      </form>
+
+      <!-- Liste des avis approuvés -->
+      <div class="liste-avis" *ngIf="avisApprouves.length > 0">
+        <h4>Avis des lecteurs</h4>
+        <div class="avis-card" *ngFor="let a of avisApprouves">
+          <div class="avis-header">
+            <span class="note-globale">⭐ {{ (a.noteAccessibilite + a.noteUtilite + a.noteImpactPositif + a.noteImpactNegatif + a.noteImpressionGenerale + a.noteRecommandation) / 6 | number:'1.1-1' }} / 10</span>
+            <small>{{ a.dateCreation | date:'dd/MM/yyyy' }}</small>
+          </div>
+          <p *ngIf="a.commentaire" class="avis-commentaire">"{{ a.commentaire }}"</p>
+        </div>
+      </div>
+
+      <!-- Message si aucun avis -->
+      <div class="no-avis" *ngIf="avisApprouves.length === 0">
+        <p><em>Soyez le premier à donner votre avis sur cet article !</em></p>
+      </div>
+
+    </div> <!-- Fin de .avis-section -->
+  </div> <!-- Fin de .avis-card-wrapper --> 
+
+</div> <!-- Fin de .container -->
 
 <div *ngIf="loading" class="loading">Chargement de l'article...</div>

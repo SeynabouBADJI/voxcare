@@ -1,0 +1,57 @@
+<div class="admin-container">
+  <div class="header">
+    <a routerLink="/admin" class="back-link">← Retour au tableau de bord</a>
+    <h1>Modération des Avis</h1>
+    <p>Les avis ci-dessous sont en attente. Approuvez-les pour les rendre publics ou supprimez-les s'ils sont inappropriés.</p>
+  </div>
+
+  <div *ngIf="loading" class="loading">Chargement des avis...</div>
+  <div *ngIf="errorMessage" class="alert error">{{ errorMessage }}</div>
+
+  <div class="cards-container" *ngIf="!loading && avisEnAttente.length > 0">
+    <div class="avis-card" *ngFor="let avis of avisEnAttente">
+      
+      <!-- En-tête de la carte -->
+      <div class="card-header">
+        <div class="date">📅 {{ avis.dateCreation | date:'dd/MM/yyyy à HH:mm' }}</div>
+        <div class="moyenne">
+          Note globale : <strong>{{ calculerMoyenne(avis) }} / 10</strong>
+        </div>
+      </div>
+
+      <!-- Détail des notes -->
+      <div class="notes-grid">
+        <div class="note-item">Accessibilité : <strong>{{ avis.noteAccessibilite }}/10</strong></div>
+        <div class="note-item">Utilité : <strong>{{ avis.noteUtilite }}/10</strong></div>
+        <div class="note-item">Impact Positif : <strong>{{ avis.noteImpactPositif }}/10</strong></div>
+        <div class="note-item">Impact Négatif : <strong>{{ avis.noteImpactNegatif }}/10</strong></div>
+        <div class="note-item">Impression : <strong>{{ avis.noteImpressionGenerale }}/10</strong></div>
+        <div class="note-item">Recommandation : <strong>{{ avis.noteRecommandation }}/10</strong></div>
+      </div>
+
+      <!-- Commentaire -->
+      <div class="commentaire-box" *ngIf="avis.commentaire">
+        <h4>Commentaire :</h4>
+        <p class="commentaire-text">"{{ avis.commentaire }}"</p>
+      </div>
+      <div class="commentaire-box empty" *ngIf="!avis.commentaire">
+        <p><em>Aucun commentaire laissé.</em></p>
+      </div>
+
+      <!-- Actions -->
+      <div class="card-actions">
+        <button class="btn-approve" (click)="approuver(avis.id)">
+          ✅ Approuver
+        </button>
+        <button class="btn-delete" (click)="supprimer(avis.id)">
+          🗑️ Supprimer (Spam)
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div *ngIf="!loading && avisEnAttente.length === 0" class="empty-state">
+    <p>🎉 Aucun avis en attente de modération. Tout est à jour !</p>
+  </div>
+</div>

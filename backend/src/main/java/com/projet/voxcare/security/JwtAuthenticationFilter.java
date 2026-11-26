@@ -55,7 +55,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                     SecurityContextHolder.getContext().setAuthentication(authToken);
                 }
+                System.out.println("=== DEBUG JWT ===");
+                System.out.println("Token reçu : " + jwt);
+                System.out.println("User trouvé : " + userEmail);
+                System.out.println("Autorités : " + userDetails.getAuthorities());
             }
+            
         } catch (Exception e) {
             // Token invalide, on ne fait rien, la requête continuera sans être authentifiée
         }
